@@ -1,11 +1,43 @@
-import { useNavigate } from "react-router-dom";
 import api from "../api";
+import {
+  TextField,
+  Button,
+  CircularProgress,
+  Box,
+  Paper,
+  Typography,
+} from "@mui/material";
+import { useNavigate } from "react-router-dom";
+import Swal from "sweetalert2";
+import { useEffect, useState } from "react";
 
 export default function Login() {
   const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
+
+  // ✅ AUTO REDIRECT
+  useEffect(() => {
+  try {
+    const user = JSON.parse(localStorage.getItem("user"));
+    const token = localStorage.getItem("token");
+
+    if (user && token) {
+      if (user.role === "Admin") {
+        navigate("/admin", { replace: true });
+      } else {
+        navigate("/dashboard", { replace: true });
+      }
+    }
+  } catch {
+    localStorage.clear();
+  }
+}, []); // ✅ include navigate
+
+
 
   const submit = async (e) => {
     e.preventDefault();
+    setLoading(true);
 
     try {
       const res = await api.post("/auth/login", {
@@ -13,31 +45,49 @@ export default function Login() {
         password: e.target.password.value,
       });
 
-      // Save token and role
       localStorage.setItem("token", res.data.token);
-      localStorage.setItem("role", res.data.role);
+      localStorage.setItem("user", JSON.stringify(res.data.user));
 
-      // Redirect immediately based on role
-      if (res.data.role === "Admin") {
-              alert("Admin login");
-        navigate("/admin");
+      api.defaults.headers.common["Authorization"] =
+        "Bearer " + res.data.token;
 
-      } else {
-        navigate("/dashboard", { replace: true });
-      }
+      Swal.fire({
+        icon: "success",
+        title: "Login Successful",
+        timer: 1200,
+        showConfirmButton: false,
+      });
+
+      res.data.user.role === "Admin"
+        ? navigate("/admin", { replace: true })
+        : navigate("/dashboard", { replace: true });
     } catch {
-      alert("Invalid login");
+      Swal.fire({
+        icon: "error",
+        title: "Login Failed",
+        text: "Invalid email or password",
+      });
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div style={{ display: "flex", justifyContent: "center", marginTop: "100px" }}>
-      <form onSubmit={submit} style={{ width: 300, display: "flex", flexDirection: "column", gap: "10px" }}>
-        <h2>Login</h2>
-        <input name="email" placeholder="Email" required />
-        <input name="password" type="password" placeholder="Password" required />
-        <button type="submit">Login</button>
-      </form>
-    </div>
+    <Box sx={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <Paper sx={{ p: 4, width: 350 }}>
+        <Typography variant="h5" align="center" mb={2}>
+          Login
+        </Typography>
+
+        <form onSubmit={submit}>
+          <TextField name="email" label="Email" fullWidth required margin="normal" />
+          <TextField name="password" label="Password" type="password" fullWidth required margin="normal" />
+
+          <Button type="submit" variant="contained" fullWidth disabled={loading}>
+            {loading ? <CircularProgress size={24} /> : "Login"}
+          </Button>
+        </form>
+      </Paper>
+    </Box>
   );
 }

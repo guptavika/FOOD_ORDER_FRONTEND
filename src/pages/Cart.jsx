@@ -1,6 +1,7 @@
 import { Typography, Grid, Card, CardMedia, CardContent } from "@mui/material";
 import { useEffect, useState } from "react";
 import api from "../api";
+import Navbar from "../components/Navbar";
 
 export default function Cart() {
   const [cart, setCart] = useState([]);
@@ -22,6 +23,7 @@ export default function Cart() {
 
   return (
     <div style={{paddingTop: "64px" }}>
+      <Navbar />
       <Typography variant="h4">🛒 My Cart</Typography>
       <Grid container spacing={3} mt={2}>
         {cart.map((meal) => (

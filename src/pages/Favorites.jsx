@@ -1,6 +1,7 @@
 import { Typography, Grid, Card, CardMedia, CardContent } from "@mui/material";
 import { useEffect, useState } from "react";
 import api from "../api";
+import Navbar from "../components/Navbar";
 
 export default function Favorites() {
   const [favorites, setFavorites] = useState([]);
@@ -23,7 +24,9 @@ export default function Favorites() {
     );
 
   return (
+    
     <div style={{ paddingTop: "64px"}}>
+      <Navbar />
       <Typography variant="h4">❤️ Favorite Dishes</Typography>
       <Grid container spacing={3} mt={2}>
         {favorites.map((meal) => (

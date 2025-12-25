@@ -9,9 +9,9 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState("all");
 
-  const role = localStorage.getItem("role"); // get role
+  const role = localStorage.getItem("user.role"); // get role
   // console.log("User role:", role);
-
+const user = JSON.parse(localStorage.getItem("user"));
   // Load all meals
   const loadMeals = async () => {
     try {
@@ -37,8 +37,8 @@ export default function Dashboard() {
   return (
     <div style={{ paddingTop: "64px" }}>
       {/* Only admin can add meals */}
-      
-      {role === "Admin" && <AddMeal reload={loadMeals} />}
+      <Navbar />
+      {user.role === "Admin" && <AddMeal reload={loadMeals} />}
 
       {/* Filter Buttons */}
       <ButtonGroup sx={{ mb: 3 }}>

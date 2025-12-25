@@ -2,12 +2,14 @@ import { Navigate } from "react-router-dom";
 
 export default function ProtectedRoute({ children, role }) {
   const token = localStorage.getItem("token");
-  const userRole = localStorage.getItem("role");
+  const user = JSON.parse(localStorage.getItem("user"));
 
-  if (!token) return <Navigate to="/login" />;
+  if (!token || !user) {
+    return <Navigate to="/login" replace />;
+  }
 
-  if (role && role !== userRole) {
-    return <Navigate to="/login" />;
+  if (role && user.role !== role) {
+    return <Navigate to="/login" replace />;
   }
 
   return children;

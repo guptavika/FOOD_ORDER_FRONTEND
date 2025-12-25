@@ -1,77 +1,4 @@
 
-// import api from "../api";
-// import { TextField, Button, CircularProgress } from "@mui/material";
-// import { useNavigate } from "react-router-dom";
-// import Swal from "sweetalert2";
-// import { useState } from "react";
-
-// export default function Register() {
-//   const navigate = useNavigate();
-//   const [loading, setLoading] = useState(false);
-
-//   const submit = async (e) => {
-//     e.preventDefault();
-//     setLoading(true);
-
-//     try {
-//       // 1️⃣ Register
-//       await api.post("/auth/register", {
-//         name: e.target.name.value,
-//         email: e.target.email.value,
-//         password: e.target.password.value,
-//       });
-
-//       // 2️⃣ Auto Login
-//       const loginRes = await api.post("/auth/login", {
-//         email: e.target.email.value,
-//         password: e.target.password.value,
-//       });
-
-//       localStorage.setItem("token", loginRes.data.token);
-
-//       Swal.fire({
-//         icon: "success",
-//         title: "Registered & Logged In",
-//         timer: 1500,
-//         showConfirmButton: false,
-//       });
-
-//       navigate("/dashboard"); // 👈 direct dashboard
-//     } catch (err) {
-//       Swal.fire({
-//         icon: "error",
-//         title: "Register Failed",
-//         text: "Please try again",
-//       });
-//     } finally {
-//       setLoading(false);
-//     }
-//   };
-
-//   return (
-//     <form onSubmit={submit}>
-//       <TextField name="name" label="Name" fullWidth margin="normal" required />
-//       <TextField name="email" label="Email" fullWidth margin="normal" required />
-//       <TextField
-//         name="password"
-//         label="Password"
-//         type="password"
-//         fullWidth
-//         margin="normal"
-//         required
-//       />
-
-//       <Button
-//         type="submit"
-//         variant="contained"
-//         fullWidth
-//         disabled={loading}
-//       >
-//         {loading ? <CircularProgress size={24} /> : "Register"}
-//       </Button>
-//     </form>
-//   );
-// }
 import api from "../api";
 import { TextField, Button, CircularProgress, Box, Grid, Paper, Container, Typography } from "@mui/material";
 import { useNavigate } from "react-router-dom";
@@ -102,7 +29,7 @@ export default function Register() {
       });
 
       localStorage.setItem("token", loginRes.data.token);
-
+      localStorage.setItem("user", JSON.stringify(loginRes.data.user));
       Swal.fire({
         icon: "success",
         title: "Registered & Logged In",

@@ -1,56 +1,63 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Login from "./pages/Login";
-
+import Register from "./pages/Register";
 import UserDashboard from "./pages/UserDashboard";
-import ProtectedRoute from "./components/ProtectedRoute";
 import AdminDashboard from "./pages/AdminDashboard";
+import ProtectedRoute from "./components/ProtectedRoute";
 import Dashboard from "./pages/Dashboard";
 import Navbar from "./components/Navbar";
 import Cart from "./pages/Cart";
 import Favorites from "./pages/Favorites";
+
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* PUBLIC ROUTES */}
         <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
 
+        {/* ADMIN */}
         <Route
           path="/admin"
           element={
             <ProtectedRoute role="Admin">
-              <Navbar />
-             <Dashboard  />
+             
+              <Dashboard />
             </ProtectedRoute>
           }
         />
- <Route
+
+        {/* USER */}
+        <Route
           path="/dashboard"
           element={
             <ProtectedRoute role="user">
-              <UserDashboard />
+              <Dashboard />
             </ProtectedRoute>
           }
         />
+
         <Route
           path="/cart"
           element={
-            <ProtectedRoute>
-              <Cart/>
-            </ProtectedRoute>
+            
+              <Cart />
+            
           }
         />
 
         <Route
           path="/favorites"
           element={
-            <ProtectedRoute>
-              <Cart/>
-            </ProtectedRoute>
+            
+            <Favorites />
           }
         />
-      </Routes>
 
-      
+        {/* FALLBACK */}
+        <Route path="*" element={<Login />} />
+      </Routes>
     </BrowserRouter>
   );
 }
