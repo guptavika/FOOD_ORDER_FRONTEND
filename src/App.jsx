@@ -45,17 +45,18 @@ export default function App() {
         <Route
           path="/cart"
           element={
-            
+            <ProtectedRoute role="user">
               <Cart />
-            
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/favorites"
           element={
-            
-            <Favorites />
+             <ProtectedRoute role="user">
+              <Favorites />
+            </ProtectedRoute>
           }
         />
 

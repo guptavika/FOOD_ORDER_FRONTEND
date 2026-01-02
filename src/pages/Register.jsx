@@ -33,7 +33,7 @@ export default function Register() {
       Swal.fire({
         icon: "success",
         title: "Registered & Logged In",
-        timer: 1500,
+        timer: 1000,
         showConfirmButton: false,
       });
 
