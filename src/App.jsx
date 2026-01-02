@@ -8,6 +8,7 @@ import Dashboard from "./pages/Dashboard";
 import Navbar from "./components/Navbar";
 import Cart from "./pages/Cart";
 import Favorites from "./pages/Favorites";
+import AdminOrders from "./pages/AdminOrders";
 
 export default function App() {
   return (
@@ -15,7 +16,7 @@ export default function App() {
       <Routes>
         {/* PUBLIC ROUTES */}
         <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
+        <Route path="/" element={<Register />} />
 
         {/* ADMIN */}
         <Route
@@ -27,6 +28,9 @@ export default function App() {
             </ProtectedRoute>
           }
         />
+
+        
+
 
         {/* USER */}
         <Route

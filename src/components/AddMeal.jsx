@@ -7,6 +7,7 @@ import {
   Typography,
   Paper,
   MenuItem,
+  InputAdornment,
 } from "@mui/material";
 
 export default function AddMeal({ reload }) {
@@ -17,22 +18,19 @@ export default function AddMeal({ reload }) {
 
     const formData = new FormData();
 
-    // ✅ Text fields
     formData.append("title", e.target.title.value);
     formData.append("description", e.target.description.value);
     formData.append("type", e.target.type.value);
+    formData.append("price", e.target.price.value); // ✅ price added
 
-    // ✅ Image (IMPORTANT FIX)
     const fileInput = e.target.image;
-    if (fileInput && fileInput.files && fileInput.files.length > 0) {
+    if (fileInput && fileInput.files.length > 0) {
       formData.append("image", fileInput.files[0]);
     }
 
     try {
       await api.post("/meals", formData, {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
+        headers: { "Content-Type": "multipart/form-data" },
       });
 
       reload();
@@ -68,19 +66,26 @@ export default function AddMeal({ reload }) {
           flexWrap: "wrap",
         }}
       >
+        <TextField name="title" label="Meal Name" required />
+
+        <TextField name="description" label="Description" required />
+
+        {/* 💰 PRICE */}
         <TextField
-          name="title"
-          label="Meal Name"
+          name="price"
+          label="Price"
+          type="number"
           required
+          sx={{ width: 120 }}
+          inputProps={{ min: 1 }}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">₹</InputAdornment>
+            ),
+          }}
         />
 
-        <TextField
-          name="description"
-          label="Description"
-          required
-        />
-
-        {/* 🥗 Type */}
+        {/* 🥗 TYPE */}
         <TextField
           select
           name="type"
@@ -93,7 +98,7 @@ export default function AddMeal({ reload }) {
           <MenuItem value="egg">🥚 Egg</MenuItem>
         </TextField>
 
-        {/* 📷 Image */}
+        {/* 📷 IMAGE */}
         <Button variant="outlined" component="label">
           Image
           <input
